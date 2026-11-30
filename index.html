@@ -170,19 +170,19 @@ a { color: inherit; }
 }
 #big::-webkit-scrollbar { width: 6px; }
 #big::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); border-radius: 3px; }
-.bigmode #big { display: block; }
+.bigmode #big { display: flex; flex-direction: column; }
+#bigWrap { width: 100%; max-width: 1180px; margin: auto; display: flex; flex-direction: column; gap: 12px; }
 .bigmode #scene, .bigmode #labels, .bigmode #hud, .bigmode #panel, .bigmode #chips, .bigmode #hint { display: none; }
-.bighead { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 960px; margin: 0 auto; }
+.bighead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .bighead h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 .back {
   flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--line); background: rgba(255, 255, 255, .08); font-size: 13px; font-weight: 700;
   white-space: nowrap; cursor: pointer;
 }
-#bigAsof { max-width: 960px; margin: 4px auto 12px; font-size: 12px; color: var(--sub); }
+#bigAsof { margin: -4px 0 0; font-size: 12px; color: var(--sub); }
 #bigBody {
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; max-width: 1180px; margin: 0 auto;
-  align-content: start; align-items: start;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-content: start; align-items: start;
 }
 .bcard { grid-column: span 2; }
 .bcard:nth-child(4), .bcard:nth-child(5) { grid-column: span 3; }
@@ -351,12 +351,14 @@ a { color: inherit; }
   <section id="panel" class="glass" role="dialog" aria-live="polite" aria-label="AI 상세 정보"></section>
 
   <section id="big" aria-label="콘텐츠 작업 현황 크게 보기">
-    <div class="bighead">
-      <h2>📊 콘텐츠 작업 현황</h2>
-      <button class="back" id="bigClose" type="button">✕ 3D로 돌아가기</button>
+    <div id="bigWrap">
+      <div class="bighead">
+        <h2>📊 콘텐츠 작업 현황</h2>
+        <button class="back" id="bigClose" type="button">✕ 3D로 돌아가기</button>
+      </div>
+      <p id="bigAsof"></p>
+      <div id="bigBody"></div>
     </div>
-    <p id="bigAsof"></p>
-    <div id="bigBody"></div>
   </section>
 
   <div id="zoom" role="dialog" aria-modal="true" aria-label="항목 확대 보기">
