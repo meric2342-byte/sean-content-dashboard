@@ -288,6 +288,7 @@ const AGENTS = [
     status: '검수 중',
     badge: '검수 중',
     lines: ['3D 대시보드 코드 검수 중', '단어·어감 최종 검수'],
+    short: '코드 검수 중',
     cmd: ['클로드, 3D 대시보드 코드 검수 부탁해요', '클로드, 단어·어감 최종 검수 맡길게요']
   },
   {
@@ -297,6 +298,7 @@ const AGENTS = [
     status: '완료',
     badge: 'v2 완료',
     lines: ['표 이미지 v2 완료', '병렬 비유 호흡 검수'],
+    short: 'v2 완료',
     cmd: ['제미나이, 표 이미지 v2 확인했어요', '제미나이, 병렬 비유 호흡 봐 주세요']
   },
   {
@@ -306,6 +308,7 @@ const AGENTS = [
     status: '대기 · 11-28 4사 체제 합류',
     badge: '대기',
     lines: ['대기 중', '사실 확인·구조 검수 담당'],
+    short: '검수 대기',
     cmd: ['챗GPT, 사실 확인 준비해 주세요', '챗GPT, 구조 검수 대기 부탁해요']
   }
 ];
@@ -733,6 +736,10 @@ function init3D(THREE, OrbitControls) {
 
   // --- 말풍선 · 이름표 (HTML 오버레이) ---
   const labels = {};
+  // 모바일 좁은 화면에서는 말풍선을 짧게 (겹침 방지)
+  function labelLine(a, i) {
+    return isMobile() && a.short ? a.short : a.lines[i % a.lines.length];
+  }
   function setBubble(id, text) {
     const L = labels[id];
     if (L.text === text) return;
@@ -751,7 +758,7 @@ function init3D(THREE, OrbitControls) {
     el.lastChild.textContent = a.name;
     labelsEl.appendChild(el);
     labels[a.id] = { el, bub: el.firstChild, shown: true, text: '' };
-    setBubble(a.id, a.lines[0]);
+    setBubble(a.id, labelLine(a, 0));
   });
   const pv = new V3();
   function placeLabel(L, pos) {
@@ -847,7 +854,7 @@ function init3D(THREE, OrbitControls) {
     Y.dur = 0.9 + len * 0.42;
     Y.mode = 'move';
     Y.t = 0;
-    setBubble('yunyun', Y.target === 'home' ? '지휘석으로 복귀 중' : desks[Y.target].a.name + '에게 가는 중…');
+    setBubble('yunyun', Y.target === 'home' ? '지휘석으로 복귀 중' : (isMobile() ? desks[Y.target].a.name + '에게 지시' : desks[Y.target].a.name + '에게 가는 중…'));
   }
 
   function arrive() {
@@ -866,7 +873,7 @@ function init3D(THREE, OrbitControls) {
     t2.subVectors(d.center, yy.position);
     const ry = yy.rotation.y;
     Y.arm = (t2.x * Math.cos(ry) - t2.z * Math.sin(ry)) >= 0 ? 1 : 0;
-    setBubble('yunyun', d.a.cmd[d.cmdN++ % d.a.cmd.length]);
+    setBubble('yunyun', isMobile() ? d.a.name + '에게 지시' : d.a.cmd[d.cmdN++ % d.a.cmd.length]);
   }
 
   function updateYunyun(dt, t) {
@@ -981,13 +988,13 @@ function init3D(THREE, OrbitControls) {
       // 상태 말풍선 순환
       if (d.hold > 0) {
         d.hold -= dt;
-        if (d.hold <= 0) setBubble(id, a.lines[d.lineIdx]);
+        if (d.hold <= 0) setBubble(id, labelLine(a, d.lineIdx));
       } else {
         d.lineT -= dt;
         if (d.lineT <= 0) {
           d.lineT = 5 + Math.random() * 3;
           d.lineIdx = (d.lineIdx + 1) % a.lines.length;
-          setBubble(id, a.lines[d.lineIdx]);
+          setBubble(id, labelLine(a, d.lineIdx));
         }
       }
     }
@@ -1004,12 +1011,17 @@ function init3D(THREE, OrbitControls) {
       gp.set(yy.position.x + (tall ? 1.2 : 1.8), tall ? 3.4 : 2.8, yy.position.z + (tall ? 6.4 : 5.2));
     } else if (desks[id]) {
       const d = desks[id];
+      const back = tall ? 6.2 : 4.8;
+      const side = tall ? 1.8 : 2.2; // 윤윤이 책상 앞을 지나도 가리지 않게 옆으로 비스듬히
       gt.copy(d.center).setY(1.15);
-      gp.copy(d.center).addScaledVector(d.fwd, tall ? 6.2 : 4.8);
-      gp.y = tall ? 3.3 : 2.6;
+      gp.set(
+        d.center.x + d.fwd.x * back + d.fwd.z * side,
+        tall ? 3.5 : 2.9,
+        d.center.z + d.fwd.z * back - d.fwd.x * side
+      );
     } else {
-      gt.set(0, 0.9, -0.4);
-      gp.set(0, tall ? 10.5 : 7.2, tall ? 18 : 13.4);
+      gt.set(0, tall ? 0.8 : 0.9, tall ? 0.6 : -0.4);
+      gp.set(0, tall ? 8.6 : 7.2, tall ? 14.2 : 13.4);
     }
   }
   function updateCamera(dt) {
@@ -1149,7 +1161,7 @@ function init3D(THREE, OrbitControls) {
     H = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 60 : 42;      // 세로 화면은 시야를 넓힌다
+    camera.fov = w / h < 1 ? 66 : 42;      // 세로 화면은 시야를 넓힌다
     hooks.layout();
     applyShift();
   }
