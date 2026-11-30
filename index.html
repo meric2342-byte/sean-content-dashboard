@@ -180,7 +180,19 @@ a { color: inherit; }
   white-space: nowrap; cursor: pointer;
 }
 #bigAsof { max-width: 960px; margin: 4px auto 12px; font-size: 12px; color: var(--sub); }
-#bigBody { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; max-width: 960px; margin: 0 auto; align-content: start; align-items: start; }
+#bigBody {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; max-width: 1180px; margin: 0 auto;
+  align-content: start; align-items: start;
+}
+.bcard { grid-column: span 2; }
+.bcard:nth-child(4), .bcard:nth-child(5) { grid-column: span 3; }
+#bigBody > .bcard:hover { background: rgba(255, 255, 255, .075); }
+@media (min-width: 1100px) {
+  .bighead h2 { font-size: 26px; }
+  .mets b { font-size: 36px; }
+  .bl { font-size: 16.5px; }
+  .li.lg { font-size: 15.5px; }
+}
 .bcard {
   display: block; width: 100%; padding: 18px; border-radius: 20px; text-align: left; cursor: pointer;
   background: rgba(255, 255, 255, .055); border: 1px solid var(--line); color: var(--txt);
@@ -286,7 +298,7 @@ a { color: inherit; }
   #big { padding: calc(10px + var(--safe-t)) 10px calc(16px + var(--safe-b)); }
   .bighead h2 { font-size: 19px; }
   #bigBody { grid-template-columns: 1fr; gap: 10px; }
-  .bcard { padding: 16px; border-radius: 18px; }
+  .bcard, .bcard:nth-child(4), .bcard:nth-child(5) { grid-column: auto; padding: 16px; border-radius: 18px; }
   .mets b { font-size: 27px; }
   #zoom { padding: calc(8px + var(--safe-t)) 8px calc(8px + var(--safe-b)); }
   #zoomCard { padding: 18px 16px 22px; border-radius: 20px; }
