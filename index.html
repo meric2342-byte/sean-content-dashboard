@@ -58,6 +58,10 @@ a { color: inherit; }
 }
 #hud { z-index: 6; left: 12px; width: 300px; }
 #panel { z-index: 7; right: 12px; width: 320px; }
+#hud, #panel { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .24) transparent; }
+#hud::-webkit-scrollbar, #panel::-webkit-scrollbar { width: 6px; }
+#hud::-webkit-scrollbar-thumb, #panel::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); border-radius: 3px; }
+#hud::-webkit-scrollbar-track, #panel::-webkit-scrollbar-track { background: transparent; }
 #hud:not(.open) { transform: translateX(-112%); opacity: 0; pointer-events: none; }
 #panel:not(.open) { transform: translateX(112%); opacity: 0; pointer-events: none; }
 .grab { display: none; width: 40px; height: 4px; margin: 0 auto 8px; border-radius: 2px; background: rgba(255, 255, 255, .28); }
