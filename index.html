@@ -195,6 +195,8 @@ a { color: inherit; }
   .lb .nm { font-size: 10.5px; }
   #fallback { left: 8px; right: 8px; }
   #hint { font-size: 11px; }
+  #chips { gap: 6px; padding: 4px 8px; }
+  .chip { height: 36px; padding: 0 10px; font-size: 12px; }
 }
 </style>
 <script type="importmap">
@@ -1023,7 +1025,7 @@ function init3D(THREE, OrbitControls) {
       );
     } else {
       gt.set(0, tall ? 0.8 : 0.9, tall ? 0.6 : -0.4);
-      gp.set(0, tall ? 7.4 : 7.2, tall ? 12.0 : 13.4);
+      gp.set(0, tall ? 5.4 : 7.2, tall ? 14.2 : 13.4);
     }
   }
   function updateCamera(dt) {
@@ -1163,7 +1165,7 @@ function init3D(THREE, OrbitControls) {
     H = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1 ? 70 : 42;      // 세로 화면은 시야를 넓힌다
+    camera.fov = w / h < 1 ? 72 : 42;      // 세로 화면은 시야를 넓힌다
     hooks.layout();
     applyShift();
   }
