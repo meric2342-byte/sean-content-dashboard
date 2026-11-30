@@ -161,6 +161,85 @@ a { color: inherit; }
   font-size: 11px; font-weight: 800;
 }
 
+/* ===== 현황 크게 보기 (전체화면) ===== */
+#big {
+  position: absolute; inset: 0; z-index: 30; display: none; padding: calc(14px + var(--safe-t)) 14px calc(20px + var(--safe-b));
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  background: radial-gradient(120% 70% at 50% 0%, #1B2654 0%, #0B1020 55%, #070A16 100%);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .24) transparent;
+}
+#big::-webkit-scrollbar { width: 6px; }
+#big::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); border-radius: 3px; }
+.bigmode #big { display: block; }
+.bigmode #scene, .bigmode #labels, .bigmode #hud, .bigmode #panel, .bigmode #chips, .bigmode #hint { display: none; }
+.bighead { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 960px; margin: 0 auto; }
+.bighead h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.back {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .08); font-size: 13px; font-weight: 700;
+  white-space: nowrap; cursor: pointer;
+}
+#bigAsof { max-width: 960px; margin: 4px auto 12px; font-size: 12px; color: var(--sub); }
+#bigBody { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; max-width: 960px; margin: 0 auto; align-content: start; }
+.bcard {
+  display: block; width: 100%; padding: 18px; border-radius: 20px; text-align: left; cursor: pointer;
+  background: rgba(255, 255, 255, .055); border: 1px solid var(--line); color: var(--txt);
+}
+.bcard:active { transform: scale(.995); }
+.bcard h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--sub); }
+.bcard h4 em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--txt); }
+.mets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mets div { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); }
+.mets b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.mets span { font-size: 12px; color: var(--sub); }
+.bl { font-size: 15px; line-height: 1.5; }
+.bar.lg i { height: 12px; border-radius: 6px; }
+.li.lg { font-size: 14.5px; padding: 6px 0; }
+.li.lg time { min-width: 86px; font-size: 13px; }
+.li.lg small { font-size: 12.5px; }
+.more { margin-top: 10px; font-size: 12px; color: var(--sub); }
+
+/* ===== 항목 확대 모달 ===== */
+#zoom {
+  position: absolute; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center;
+  padding: calc(14px + var(--safe-t)) 12px calc(14px + var(--safe-b)); background: rgba(4, 7, 16, .74);
+}
+#zoom.open { display: flex; }
+#zoomCard {
+  width: min(720px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  padding: 20px 20px 24px; border-radius: 22px; background: rgba(16, 23, 50, .97); border: 1px solid var(--line);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55); scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .24) transparent;
+}
+#zoomCard::-webkit-scrollbar { width: 6px; }
+#zoomCard::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); border-radius: 3px; }
+#zoomCard .zh { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+#zoomCard .zh small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: var(--sub); }
+#zoomCard .body { font-size: 16px; line-height: 1.6; }
+#zoomCard .big { gap: 12px; }
+#zoomCard .big b { font-size: 34px; }
+#zoomCard .big span { font-size: 12.5px; }
+#zoomCard .note { font-size: 16px; line-height: 1.6; }
+#zoomCard .li { font-size: 15.5px; padding: 7px 0; }
+#zoomCard .li time { min-width: 92px; font-size: 13.5px; }
+#zoomCard .li small { font-size: 13px; }
+#zoomCard .bar { margin: 14px 0 10px; }
+#zoomCard .bar i { height: 12px; border-radius: 6px; }
+#zoomCard .kv { grid-template-columns: 76px 1fr; font-size: 15.5px; }
+#zoomCard .kv dt { font-size: 13.5px; }
+#zoomCard .h3 { font-size: 12.5px; }
+
+/* 헤더·시트의 '크게 보기' 버튼 */
+.q { cursor: pointer; text-align: left; }
+.q.bigbtn { flex: none; align-items: center; }
+.q.bigbtn b { font-size: 16px; }
+.hbtns { display: flex; align-items: center; gap: 6px; }
+.pill {
+  height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .08);
+  font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.sec.tap { cursor: pointer; border-radius: 12px; }
+.sec.tap:active { background: rgba(255, 255, 255, .045); }
+
 /* ===== WebGL 미지원 시 2D 폴백 ===== */
 #fallback {
   display: none; position: absolute; z-index: 3; top: calc(var(--top-h) + 20px + var(--safe-t)); left: 324px; right: 12px;
@@ -201,6 +280,24 @@ a { color: inherit; }
   #hint { font-size: 11px; }
   #chips { gap: 6px; padding: 4px 8px; }
   .chip { height: 36px; padding: 0 10px; font-size: 12px; }
+  /* 현황 크게 보기 · 확대 모달 */
+  #big { padding: calc(10px + var(--safe-t)) 10px calc(16px + var(--safe-b)); }
+  .bighead h2 { font-size: 19px; }
+  #bigBody { grid-template-columns: 1fr; gap: 10px; }
+  .bcard { padding: 16px; border-radius: 18px; }
+  .mets b { font-size: 27px; }
+  #zoom { padding: calc(8px + var(--safe-t)) 8px calc(8px + var(--safe-b)); }
+  #zoomCard { padding: 18px 16px 22px; border-radius: 20px; }
+  #zoomCard .zh { font-size: 19px; }
+  #zoomCard .body { font-size: 15.5px; }
+  #panel.open.tall { max-height: 74vh; max-height: 74dvh; }
+  #panel.tall .sheet-head strong { font-size: 17px; }
+  #panel.tall .kv { grid-template-columns: 72px 1fr; font-size: 14.5px; }
+  #panel.tall .kv dt { font-size: 13px; }
+  #panel.tall .badge { font-size: 13px; padding: 5px 11px; }
+  #panel.tall .li { font-size: 13.5px; padding: 5px 0; }
+  #panel.tall .li time { font-size: 12px; }
+  #panel.tall .h3 { font-size: 12px; }
 }
 </style>
 <script type="importmap">
@@ -229,12 +326,28 @@ a { color: inherit; }
     <div class="grab"></div>
     <div class="sheet-head">
       <strong>📊 콘텐츠 작업 현황</strong>
-      <button class="x" id="hudClose" type="button" aria-label="현황 닫기">✕</button>
+      <div class="hbtns">
+        <button class="pill" id="hudBig" type="button" aria-label="현황 크게 보기">📊 크게 보기</button>
+        <button class="x" id="hudClose" type="button" aria-label="현황 닫기">✕</button>
+      </div>
     </div>
     <div id="hudBody"></div>
   </aside>
 
   <section id="panel" class="glass" role="dialog" aria-live="polite" aria-label="AI 상세 정보"></section>
+
+  <section id="big" aria-label="콘텐츠 작업 현황 크게 보기">
+    <div class="bighead">
+      <h2>📊 콘텐츠 작업 현황</h2>
+      <button class="back" id="bigClose" type="button">✕ 3D로 돌아가기</button>
+    </div>
+    <p id="bigAsof"></p>
+    <div id="bigBody"></div>
+  </section>
+
+  <div id="zoom" role="dialog" aria-modal="true" aria-label="항목 확대 보기">
+    <div id="zoomCard"></div>
+  </div>
 
   <main id="fallback"></main>
 
@@ -342,9 +455,10 @@ function renderHud() {
   const S = DATA.series;
   $('#asof').textContent = '기준 ' + DATA.asOf + ' · 공개 정보만 표시';
   $('#quick').innerHTML =
-    '<div class="q"><b>' + T.followers + '</b><span>팔로워</span></div>' +
-    '<div class="q"><b>' + T.views + '</b><span>30일 조회</span></div>' +
-    '<div class="q"><b>' + B.done + '/' + B.total + '편</b><span>블로그</span></div>';
+    '<button class="q" type="button" data-zoom="threads"><b>' + T.followers + '</b><span>팔로워</span></button>' +
+    '<button class="q" type="button" data-zoom="threads"><b>' + T.views + '</b><span>30일 조회</span></button>' +
+    '<button class="q" type="button" data-zoom="blog"><b>' + B.done + '/' + B.total + '편</b><span>블로그</span></button>' +
+    '<button class="q bigbtn" id="topBig" type="button" aria-label="현황 크게 보기"><b>📊</b><span>크게</span></button>';
 
   let bar = '';
   for (let i = 0; i < B.total; i++) {
@@ -356,32 +470,139 @@ function renderHud() {
   ).join('');
 
   $('#hudBody').innerHTML = `
-    <div class="sec">
+    <div class="sec tap" role="button" tabindex="0" data-zoom="threads" aria-label="스레드 지표 크게 보기">
       <h3>스레드 <em>${T.handle}</em></h3>
       <div class="big">
         <div><b>${T.followers}</b><span>팔로워</span></div>
         <div><b>${T.views}</b><span>최근 30일 조회수</span></div>
       </div>
     </div>
-    <div class="sec">
+    <div class="sec tap" role="button" tabindex="0" data-zoom="blog" aria-label="블로그 연재 크게 보기">
       <h3>블로그 <em><a href="https://${B.url}" target="_blank" rel="noopener">${B.url}</a></em></h3>
       <p class="note">「${B.title}」</p>
       <div class="bar">${bar}</div>
       <p class="note"><b>${B.done}/${B.total}편 발행</b> <span class="muted">· ${B.next}</span></p>
     </div>
-    <div class="sec">
+    <div class="sec tap" role="button" tabindex="0" data-zoom="series" aria-label="시리즈 로드맵 크게 보기">
       <h3>시리즈</h3>
       <p class="note" style="margin-bottom:4px">${S.name}</p>
       ${steps}
     </div>
-    <div class="sec">
+    <div class="sec tap" role="button" tabindex="0" data-zoom="recent" aria-label="최근 작업 크게 보기">
       <h3>최근 작업</h3>
       ${DATA.recent.map((r) => row(r.d, r.t, r.s)).join('')}
     </div>
-    <div class="sec">
+    <div class="sec tap" role="button" tabindex="0" data-zoom="routine" aria-label="매일 루틴 크게 보기">
       <h3>매일 루틴</h3>
       ${DATA.routine.map((r) => row(r.d, r.t)).join('')}
     </div>`;
+}
+
+// ===== 4-1. 현황 크게 보기 · 항목 확대 모달 =====
+let bigOn = false;
+
+function bars(cls) {
+  let s = '';
+  for (let i = 0; i < DATA.blog.total; i++) s += '<i class="' + (i < DATA.blog.done ? 'on' : 'next') + '"></i>';
+  return '<div class="bar' + (cls ? ' ' + cls : '') + '">' + s + '</div>';
+}
+
+function zoomOf(key) {
+  const T = DATA.threads;
+  const B = DATA.blog;
+  const S = DATA.series;
+  if (key === 'threads') {
+    return {
+      h: '스레드 지표', s: T.handle + ' · ' + DATA.asOf + ' 기준',
+      b: '<div class="big"><div><b>' + T.followers + '</b><span>팔로워</span></div>' +
+        '<div><b>' + T.views + '</b><span>최근 30일 조회수</span></div></div>' +
+        '<p class="note muted" style="margin-top:14px">공개 프로필 기준 · 30일 누적 조회수</p>'
+    };
+  }
+  if (key === 'blog') {
+    return {
+      h: '블로그 연재', s: B.url + ' · 「' + B.title + '」',
+      b: bars('lg') +
+        '<p class="note"><b>' + B.done + '/' + B.total + '편 발행</b></p>' +
+        '<p class="note muted" style="margin-top:6px">' + B.next + '</p>' +
+        '<p class="note" style="margin-top:14px">3일 간격 연재 · 발행하면 전체공개</p>'
+    };
+  }
+  if (key === 'series') {
+    return {
+      h: '시리즈 로드맵', s: S.name,
+      b: S.steps.map((x) =>
+        '<div class="li"><span class="dot ' + x.k + '"></span><div>' + x.t +
+        (x.s ? '<small>' + x.s + '</small>' : '') + '</div></div>'
+      ).join('')
+    };
+  }
+  if (key === 'recent') {
+    return { h: '최근 작업', s: DATA.recent.length + '건', b: DATA.recent.map((r) => row(r.d, r.t, r.s)).join('') };
+  }
+  return { h: '매일 루틴', s: '매일 반복', b: DATA.routine.map((r) => row(r.d, r.t)).join('') };
+}
+
+function openZoom(key) {
+  const z = zoomOf(key);
+  const card = $('#zoomCard');
+  card.innerHTML =
+    '<div class="sheet-head"><div class="zh">' + z.h + '<small>' + z.s + '</small></div>' +
+    '<button class="x" id="zoomClose" type="button" aria-label="확대 보기 닫기">✕</button></div>' +
+    '<div class="body">' + z.b + '</div>';
+  card.scrollTop = 0;
+  $('#zoom').classList.add('open');
+  $('#zoomClose').addEventListener('click', closeZoom);
+}
+
+function closeZoom() {
+  $('#zoom').classList.remove('open');
+}
+
+function renderBig() {
+  const T = DATA.threads;
+  const B = DATA.blog;
+  const S = DATA.series;
+  const steps = (lg) => S.steps.map((x) =>
+    '<div class="li' + (lg ? ' lg' : '') + '"><span class="dot ' + x.k + '"></span><div>' + x.t +
+    (x.s ? '<small>' + x.s + '</small>' : '') + '</div></div>'
+  ).join('');
+  const rows = (arr, lg) => arr.map((r) => row(r.d, r.t, r.s)).join('').split('class="li"').join('class="li' + (lg ? ' lg' : '') + '"');
+
+  $('#bigAsof').textContent = '기준 ' + DATA.asOf + ' · 공개 정보만 표시';
+  $('#bigBody').innerHTML =
+    '<div class="bcard" role="button" tabindex="0" data-zoom="threads">' +
+      '<h4>스레드 <em>' + T.handle + '</em></h4>' +
+      '<div class="mets"><div><b>' + T.followers + '</b><span>팔로워</span></div>' +
+      '<div><b>' + T.views + '</b><span>최근 30일 조회수</span></div></div>' +
+      '<p class="more">눌러서 더 크게 ›</p></div>' +
+    '<div class="bcard" role="button" tabindex="0" data-zoom="blog">' +
+      '<h4>블로그 <em>' + B.done + '/' + B.total + '편</em></h4>' +
+      '<p class="bl">「' + B.title + '」</p>' + bars('lg') +
+      '<p class="bl muted">' + B.next + '</p>' +
+      '<p class="more">눌러서 더 크게 ›</p></div>' +
+    '<div class="bcard" role="button" tabindex="0" data-zoom="series">' +
+      '<h4>시리즈 <em>' + S.steps.length + '단계</em></h4>' +
+      '<p class="bl" style="margin-bottom:6px">' + S.name + '</p>' + steps(true) +
+      '<p class="more">눌러서 더 크게 ›</p></div>' +
+    '<div class="bcard" role="button" tabindex="0" data-zoom="recent">' +
+      '<h4>최근 작업 <em>' + DATA.recent.length + '건</em></h4>' + rows(DATA.recent, true) +
+      '<p class="more">눌러서 더 크게 ›</p></div>' +
+    '<div class="bcard" role="button" tabindex="0" data-zoom="routine">' +
+      '<h4>매일 루틴 <em>' + DATA.routine.length + '개</em></h4>' + rows(DATA.routine, true) +
+      '<p class="more">눌러서 더 크게 ›</p></div>';
+}
+
+function setBig(on) {
+  bigOn = on;
+  closeZoom();
+  app.classList.toggle('bigmode', on);
+  if (on) {
+    if (selected) select(null);
+    renderBig();
+    $('#big').scrollTop = 0;
+  }
+  if (hooks.pause) hooks.pause(on);
 }
 
 // 상세 패널·폴백 카드 공용 본문
@@ -414,12 +635,14 @@ function select(id) {
     p.style.setProperty('--c', a.c);
     p.style.setProperty('--c2', a.c2);
     p.innerHTML = '<div class="grab"></div>' + agentHtml(a, true);
-    p.classList.add('open');
+    p.classList.add('open', 'tall');
     p.scrollTop = 0;
     $('#panelClose').addEventListener('click', () => select(null));
     if (isMobile() && $('#hud').classList.contains('open')) setHud(false);
+    // 탭하면 그 자리로 카메라가 가까이 당겨진다
+    if (hooks.cam) hooks.cam(a.id, true);
   } else {
-    p.classList.remove('open');
+    p.classList.remove('open', 'tall');
   }
   if (hooks.select) hooks.select(selected);
   if (hooks.layout) hooks.layout();
@@ -1010,26 +1233,28 @@ function init3D(THREE, OrbitControls) {
 
   // --- 카메라 프리셋 (lerp 이동) ---
   let camGoal = null;
+  let camClose = false;            // 탭으로 부른 프리셋은 조금 더 가까이
   const gp = new V3();
   const gt = new V3();
   function presetOf(id) {
     const tall = camera.aspect < 1;
+    const z = camClose ? 0.8 : 1;
     if (id === 'yunyun') {
       gt.set(yy.position.x, 1.15, yy.position.z);
-      gp.set(yy.position.x + (tall ? 1.2 : 1.8), tall ? 3.4 : 2.8, yy.position.z + (tall ? 6.4 : 5.2));
+      gp.set(yy.position.x + (tall ? 1.2 : 1.8) * z, (tall ? 3.4 : 2.8) * z, yy.position.z + (tall ? 6.4 : 5.2) * z);
     } else if (desks[id]) {
       const d = desks[id];
-      const back = tall ? 6.2 : 4.8;
-      const side = tall ? 1.8 : 2.2; // 윤윤이 책상 앞을 지나도 가리지 않게 옆으로 비스듬히
+      const back = (tall ? 6.2 : 4.8) * z;
+      const side = (tall ? 1.8 : 2.2) * z; // 윤윤이 책상 앞을 지나도 가리지 않게 옆으로 비스듬히
       gt.copy(d.center).setY(1.15);
       gp.set(
         d.center.x + d.fwd.x * back + d.fwd.z * side,
-        tall ? 3.5 : 2.9,
+        (tall ? 3.5 : 2.9) * z,
         d.center.z + d.fwd.z * back - d.fwd.x * side
       );
     } else {
       gt.set(0, tall ? 0.8 : 0.9, tall ? 0.6 : -0.4);
-      gp.set(0, tall ? 7.6 : 7.2, tall ? 13.5 : 13.4);
+      gp.set(0, tall ? 7.0 : 7.2, tall ? 12.3 : 13.4);   // 세로 화면은 한 걸음 더 가까이
     }
   }
   function updateCamera(dt) {
@@ -1044,10 +1269,12 @@ function init3D(THREE, OrbitControls) {
   }
   controls.addEventListener('start', () => {    // 사용자가 조작하면 프리셋 이동 중단
     camGoal = null;
+    camClose = false;
     markCam(null);
   });
-  hooks.cam = (id) => {
+  hooks.cam = (id, close) => {
     camGoal = id;
+    camClose = !!close;
     markCam(id);
   };
 
@@ -1140,7 +1367,7 @@ function init3D(THREE, OrbitControls) {
     goalY = 0;
     if (isMobile()) {
       const sheet = selected ? $('#panel') : (hudOpen ? hud : null);
-      if (sheet) goalY = Math.round(sheet.offsetHeight * 0.42);
+      if (sheet) goalY = Math.round(Math.min(sheet.offsetHeight, H * 0.56) * 0.42);
     } else {
       goalX = (hudOpen ? -150 : 0) + (selected ? 160 : 0);
     }
@@ -1187,11 +1414,17 @@ function init3D(THREE, OrbitControls) {
   // --- 메인 루프 ---
   const clock = new THREE.Clock();
   let raf = 0;
+  let paused = false;              // 현황 크게 보기 중에는 3D를 잠시 멈춘다
+  hooks.pause = (v) => {
+    paused = v;
+    if (!v) clock.getDelta();      // 멈춘 사이의 시간이 한꺼번에 흐르지 않게
+  };
   function frame() {
     raf = requestAnimationFrame(frame);
     try {
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
+      if (paused) return;
       updateYunyun(dt, t);
       updatePackets(dt);
       updateDesks(dt, t);
@@ -1240,9 +1473,26 @@ renderHud();
 buildChips();
 measure();
 setHud(!isMobile());
+
+// 헤더·시트의 '크게 보기'와 항목 탭 확대 (다시 그려져도 살아 있게 위임)
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#topBig') || e.target.closest('#hudBig')) { setBig(true); return; }
+  if (e.target.closest('#bigClose')) { setBig(false); return; }
+  if (e.target.id === 'zoom') { closeZoom(); return; }
+  const el = e.target.closest('[data-zoom]');
+  if (el && !e.target.closest('a')) openZoom(el.dataset.zoom);
+});
+document.addEventListener('keydown', (e) => {
+  const el = e.target.closest && e.target.closest('[data-zoom]');
+  if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault();
+  openZoom(el.dataset.zoom);
+});
 window.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (selected) select(null);
+  if ($('#zoom').classList.contains('open')) closeZoom();
+  else if (bigOn) setBig(false);
+  else if (selected) select(null);
   else if (isMobile()) setHud(false);
 });
 document.addEventListener('gesturestart', (e) => e.preventDefault());   // iOS 페이지 확대 방지
