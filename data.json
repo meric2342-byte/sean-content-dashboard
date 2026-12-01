@@ -30,7 +30,7 @@
   },
   "series": {
     "name": "🏢 [AI 시대, 일터 이야기]",
-    "plan": "15편 연작 · 4편까지 게시",
+    "plan": "4/15편",
     "episodes": [
       { "no": "#01", "title": "영업", "kind": "done", "status": "게시 완료" },
       { "no": "#02", "title": "경영", "kind": "done", "status": "게시 완료" },
