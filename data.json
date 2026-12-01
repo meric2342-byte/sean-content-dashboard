@@ -1,0 +1,69 @@
+{
+  "asOf": "2026-12-01 17:47 KST",
+  "threads": {
+    "handle": "@hoonsung_lee",
+    "url": "https://www.threads.com/@hoonsung_lee",
+    "headline": [
+      { "label": "팔로워", "value": 408, "unit": "명", "note": "최근 30일 순증 +333" },
+      { "label": "30일 조회수", "value": 177459, "unit": "회", "note": "최근 30일 누적" }
+    ],
+    "extra": [
+      { "label": "조회한 사람", "value": 84160, "unit": "명" },
+      { "label": "반응", "value": 2672, "unit": "회" }
+    ],
+    "pinned": {
+      "tag": "상단 고정",
+      "title": "#04 [공장]",
+      "stats": "좋아요 16 · 답글 23 · 리포스트 8",
+      "next": "12-02(수) 07:15 #01 [영업] 고정글 복귀"
+    }
+  },
+  "blog": {
+    "name": "네이버 블로그",
+    "url": "https://blog.naver.com/meric23",
+    "urlText": "blog.naver.com/meric23",
+    "title": "비개발 이사의 Claude Code 8주",
+    "done": 6,
+    "total": 7,
+    "next": "7편 12-02(수) 10:00 자동발행 예약",
+    "note": "3일 간격 연재 · 발행하면 전체공개"
+  },
+  "series": {
+    "name": "🏢 [AI 시대, 일터 이야기]",
+    "plan": "15편 연작 · 4편까지 게시",
+    "episodes": [
+      { "no": "#01", "title": "영업", "kind": "done", "status": "게시 완료" },
+      { "no": "#02", "title": "경영", "kind": "done", "status": "게시 완료" },
+      { "no": "#03", "title": "병원", "kind": "done", "status": "게시 완료" },
+      { "no": "#04", "title": "공장", "kind": "now", "status": "게시 중 · 17개 타래 · 고정" }
+    ],
+    "schedule": [
+      { "when": "12-02(수) 07:15", "what": "#01 [영업] 고정글 복귀" },
+      { "when": "12-06(일) 10:00", "what": "4사 1주 실험 재토론" }
+    ]
+  },
+  "team": {
+    "note": "4사 체제 · 11-28 챗GPT 합류",
+    "members": [
+      { "name": "윤윤", "en": "Yunyun", "role": "AI 비서 · 총괄", "task": "일정·발행 지휘, 최종 톤 확인", "status": "지휘 중", "kind": "now", "color": "#6B45E8" },
+      { "name": "클로드", "en": "Claude", "role": "단어·어감 최종 검수", "task": "표현·어감 검수, 코드 작성", "status": "검수 중", "kind": "now", "color": "#C2603C" },
+      { "name": "제미나이", "en": "Gemini", "role": "표·이미지 생성", "task": "표 이미지·병렬 비유 호흡 검수", "status": "완료", "kind": "done", "color": "#2F6BDF" },
+      { "name": "챗GPT", "en": "ChatGPT", "role": "사실 확인·구조 검수", "task": "사실 확인·구조 검수 대기", "status": "대기", "kind": "wait", "color": "#0E7C57" }
+    ]
+  },
+  "recent": [
+    { "when": "12-01", "time": "07:33", "title": "#04 [공장] 17개 타래 게시·상단 고정", "sub": "스하리 10곳·리포스트 즉시 실행" },
+    { "when": "12-01", "time": "07:49", "title": "#04 소식 기존 반응자 13명에게 전달", "sub": "제한 팝업 0건" },
+    { "when": "12-01", "time": "07:28", "title": "앤트로픽 '속도 늦추기' 소재 4사 검수", "sub": "초안 2안 전달 · 게시 승인 대기" },
+    { "when": "12-01", "time": "13:37", "title": "스레드 팔로워 400명 돌파", "sub": "이후 408명까지 상승" },
+    { "when": "11-30", "time": "07:29", "title": "로켓 '세빛' 글 게시", "sub": "170자 + 연합뉴스 캡처" },
+    { "when": "11-29", "time": "21:47", "title": "매트릭스 × AI 6편 타래", "sub": "포스터 + 비교표" }
+  ],
+  "routine": [
+    { "time": "07:00", "title": "소재 추천 → 글 게시" },
+    { "time": "08:30", "title": "스하리·반하리 15~30곳" },
+    { "time": "12:30", "title": "무료응모 2~3건" },
+    { "time": "14:00", "title": "하트비트 점검 (메일·캘린더·노션)" }
+  ],
+  "footer": "공개 정보만 표시합니다. 개인 연락처·주소·회사 내부 수치는 담지 않습니다."
+}
