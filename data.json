@@ -43,7 +43,7 @@
     ]
   },
   "team": {
-    "note": "4사 체제 · 11-28 챗GPT 합류",
+    "note": "11-28 챗GPT 합류",
     "members": [
       { "name": "윤윤", "en": "Yunyun", "role": "AI 비서 · 총괄", "task": "일정·발행 지휘, 최종 톤 확인", "status": "지휘 중", "kind": "now", "color": "#6B45E8" },
       { "name": "클로드", "en": "Claude", "role": "단어·어감 최종 검수", "task": "표현·어감 검수, 코드 작성", "status": "검수 중", "kind": "now", "color": "#C2603C" },
