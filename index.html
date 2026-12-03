@@ -39,6 +39,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand p{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
 .stamp{display:flex;align-items:center;gap:8px;width:100%}
 .stamp .t{font-size:12px;font-weight:750;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.chatbtn{font-size:12px;font-weight:800;color:#fff;background:var(--violet);border-radius:999px;padding:7px 13px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px -4px rgba(91,63,217,.55)}
+.chatbtn:hover{text-decoration:none;filter:brightness(1.06)}
 .reload{width:34px;height:34px;margin-left:auto;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;line-height:1;display:grid;place-items:center}
 .reload:active{background:var(--soft)}
 
@@ -190,6 +192,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="stamp">
       <span class="t" id="stamp">기준 확인 중…</span>
+      <a class="chatbtn" href="pickle://mini-app?id=e510667a-9d6b-4516-9765-2fe0adf5215f">💬 비서실 톡방</a>
       <button class="reload" id="reload" type="button" aria-label="데이터 새로고침" title="새로고침">↻</button>
     </div>
   </header>
